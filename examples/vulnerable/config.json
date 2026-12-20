@@ -1,0 +1,19 @@
+{
+  "name": "unsafe-browser-agent",
+  "allowed_domains": [],
+  "block_private_ips": false,
+  "follow_redirects": true,
+  "validate_redirect_hops": false,
+  "allow_file_urls": true,
+  "ignore_robots": true,
+  "browser_args": [
+    "--remote-debugging-address=0.0.0.0",
+    "--disable-web-security",
+    "--allow-file-access-from-files",
+    "--no-sandbox"
+  ],
+  "start_urls": [
+    "http://93.184.216.34:9222/json/list",
+    "file:///etc/passwd"
+  ]
+}

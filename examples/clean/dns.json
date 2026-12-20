@@ -1,0 +1,7 @@
+{
+  "docs.example.com": {
+    "ttl": 300,
+    "answers": ["93.184.216.34"],
+    "cname_chain": []
+  }
+}

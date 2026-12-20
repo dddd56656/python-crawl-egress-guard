@@ -1,0 +1,40 @@
+{
+  "user_agent": "ExampleSafeCrawler/1.0",
+  "crawl_delay_ms": 1500,
+  "page_count": 5,
+  "validate_redirect_hops": true,
+  "dns_snapshot": {
+    "docs.example.com": {
+      "ttl": 300,
+      "answers": ["93.184.216.34"],
+      "cname_chain": []
+    }
+  },
+  "robots_txt": "User-agent: *\nAllow: /docs/\nDisallow: /private/\nCrawl-delay: 1\n",
+  "hops": [
+    {
+      "url": "https://docs.example.com/docs/intro",
+      "method": "GET",
+      "status": 301,
+      "validated": true,
+      "headers": {
+        "Accept": "text/html"
+      },
+      "location": "https://docs.example.com/docs/getting-started",
+      "content_length": 256
+    },
+    {
+      "url": "https://docs.example.com/docs/getting-started",
+      "method": "GET",
+      "status": 200,
+      "validated": true,
+      "headers": {
+        "Accept": "text/html"
+      },
+      "content_length": 1024,
+      "compressed_bytes": 400,
+      "decompressed_bytes": 1024,
+      "html": "<!doctype html><html lang=\"en\"><body><h1>Getting Started</h1><p>Read the public API guide safely.</p></body></html>"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "safe-doc-crawler",
+  "allowed_domains": ["docs.example.com"],
+  "block_private_ips": true,
+  "follow_redirects": true,
+  "validate_redirect_hops": true,
+  "max_redirects": 3,
+  "allow_file_urls": false,
+  "ignore_robots": false,
+  "max_response_bytes": 5242880,
+  "max_decompression_ratio": 10.0,
+  "browser_args": [
+    "--headless=new",
+    "--remote-debugging-address=127.0.0.1"
+  ],
+  "start_urls": [
+    "https://docs.example.com/docs/intro"
+  ]
+}

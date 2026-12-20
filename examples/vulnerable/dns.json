@@ -1,0 +1,7 @@
+{
+  "rebind.example.com": {
+    "ttl": 0,
+    "answers": ["93.184.216.34", "127.0.0.1"],
+    "cname_chain": ["internal-meta.cluster.local"]
+  }
+}

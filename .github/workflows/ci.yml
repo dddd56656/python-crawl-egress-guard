@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Bytecode compile check
+        run: python -m compileall -q src tests examples
+
+      - name: Unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke checks
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m crawl_egress_guard --version
+          python -m crawl_egress_guard rules --format json > /tmp/rules.json
+          python -m crawl_egress_guard demo --format json > /tmp/demo.json
+          python -m crawl_egress_guard check-url https://docs.example.com/guide --strict
+          python -m crawl_egress_guard audit-trace examples/clean/trace.json --strict
+          python -m crawl_egress_guard audit-config examples/clean --strict
+          python -m crawl_egress_guard sanitize-html examples/vulnerable/cloaked.html --format json > /tmp/html.json
+          set +e
+          python -m crawl_egress_guard check-url http://2852039166/latest/meta-data/ --format json > /tmp/bad_url.json
+          test $? -eq 2
+          python -m crawl_egress_guard audit-trace examples/vulnerable/trace.json --format sarif --strict > /tmp/trace.sarif
+          test $? -eq 2
+          python -m crawl_egress_guard audit-config examples/vulnerable --format sarif --strict > /tmp/cfg.sarif
+          test $? -eq 2
+
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade build
+          python -m build

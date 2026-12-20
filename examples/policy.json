@@ -1,0 +1,25 @@
+{
+  "allowed_schemes": ["http", "https"],
+  "allowed_ports": [80, 443],
+  "allowed_domains": ["docs.example.com", "rebind.example.com"],
+  "min_dns_ttl": 60,
+  "max_redirects": 5,
+  "max_cross_origin_redirects": 2,
+  "allow_https_downgrade": false,
+  "max_content_length_bytes": 10485760,
+  "max_decompression_ratio": 10.0,
+  "max_pages_per_run": 100,
+  "min_crawl_delay_ms": 200,
+  "suppressions": [
+    {
+      "rule_id": "WEG009",
+      "pattern": "*page_count*",
+      "reason": "Demo suppression for offline load-test trace fixture."
+    },
+    {
+      "rule_id": "WEG011",
+      "pattern": "*<script>*",
+      "reason": "Demo suppression for sandboxed script fixture reviewed offline."
+    }
+  ]
+}
